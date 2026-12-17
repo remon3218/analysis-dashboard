@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dreams Market — Commercial Intelligence</title>
+  <meta name="description" content="Dreams Market commercial intelligence dashboard: sales, back margin, branches and product portfolio from the master Excel workbook.">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230A2239'/%3E%3Crect x='15' y='15' width='34' height='8' rx='4' fill='%23C4DC5C'/%3E%3Crect x='15' y='28' width='24' height='8' rx='4' fill='%23C4DC5C'/%3E%3Crect x='15' y='41' width='14' height='8' rx='4' fill='%23C4DC5C'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/supplier-ui.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to dashboard content</a>
+
+  <div class="app">
+    <!-- ============================== Sidebar ============================== -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="brand">
+        <img class="brand-logo" src="assets/dreams-market-logo.png" alt="Dreams Market">
+        <span class="brand-text">
+          <span class="brand-word">Dreams <em>Market</em></span>
+          <span class="brand-sub">Commercial Intelligence</span>
+        </span>
+        <button type="button" class="icon-btn side-close" data-action="close-nav" aria-label="Close navigation" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#F7F3EA">
+          <span data-icon="x" data-size="18"></span>
+        </button>
+      </div>
+
+      <div class="side-dd">
+        <div class="side-label">Supplier filter</div>
+        <div id="supplierDD"></div>
+      </div>
+
+      <div class="side-label" style="margin-top:20px">Intelligence views</div>
+      <nav class="nav" id="nav" aria-label="Dashboard views">
+        <a class="nav-item" href="#overview" data-view="overview"><span class="nav-ico" data-icon="dashboard" data-size="17"></span><span>Executive Overview</span></a>
+        <a class="nav-item" href="#sales" data-view="sales"><span class="nav-ico" data-icon="trending" data-size="17"></span><span>Sales Intelligence</span></a>
+        <a class="nav-item" href="#margin" data-view="margin"><span class="nav-ico" data-icon="wallet" data-size="17"></span><span>Margin &amp; Profit</span></a>
+        <a class="nav-item" href="#branches" data-view="branches"><span class="nav-ico" data-icon="store" data-size="17"></span><span>Branch Performance</span></a>
+        <a class="nav-item" href="#products" data-view="products"><span class="nav-ico" data-icon="package" data-size="17"></span><span>Product Portfolio</span></a>
+        <a class="nav-item" href="#compare" data-view="compare"><span class="nav-ico" data-icon="scale" data-size="17"></span><span>Supplier Compare</span></a>
+        <a class="nav-item" href="#decisions" data-view="decisions"><span class="nav-ico" data-icon="target" data-size="17"></span><span>Plans &amp; Decisions</span></a>
+        <a class="nav-item" href="#notes" data-view="notes"><span class="nav-ico" data-icon="file" data-size="17"></span><span>Data Notes</span></a>
+      </nav>
+
+      <div class="side-foot">
+        <div class="snapshot" id="snapshot"></div>
+      </div>
+    </aside>
+
+    <div class="scrim" id="scrim" data-action="close-nav"></div>
+
+    <!-- Mobile top bar -->
+    <header class="mobile-bar">
+      <button type="button" class="icon-btn" data-action="open-nav" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+        <span data-icon="menu" data-size="19"></span>
+      </button>
+      <span class="m-brand"><img src="assets/dreams-market-logo.png" alt="" class="m-logo"><span>Dreams <em>Market</em></span></span>
+      <button type="button" class="btn btn-primary btn-sm" data-action="sync" aria-label="Sync Excel workbook">
+        <span data-icon="upload" data-size="15"></span><span>Sync</span>
+      </button>
+    </header>
+
+    <!-- ============================== Main ============================== -->
+    <main class="main" id="main" tabindex="-1">
+      <div class="main-inner">
+        <header class="page-head" id="pageHead"></header>
+        <div id="view" class="view" aria-live="off"></div>
+        <footer class="page-foot">
+          <span><b>Dreams Market</b> · Commercial Intelligence · Values in EGP, nominal, as supplied in the master workbook.</span>
+          <span>Private &amp; local — your workbook is read in this browser and never uploaded.</span>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <!-- Global overlays -->
+  <div class="dd-menu" id="ddMenu" role="listbox" tabindex="-1" hidden></div>
+  <div class="chart-tip" id="tip" role="tooltip" hidden></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <input type="file" id="fileInput" accept=".xlsx,.xls" hidden>
+
+  <script src="assets/vendor/xlsx.full.min.js"></script>
+  <script src="assets/data-engine.js"></script>
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
